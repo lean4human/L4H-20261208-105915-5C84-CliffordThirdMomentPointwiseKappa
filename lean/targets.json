@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105915-5C84-CliffordThirdMomentPointwiseKappa",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be an odd prime, $n$ a positive integer, and $|\\Psi\\rangle$ a normalized pure state in $\\mathcal{H}_d^{\\otimes n}$, where $\\mathcal{H}_d=\\mathbb{C}^d$. For each stochastic Lagrangian subspace $\\mathcal{T}\\in\\Sigma(d)$, define\n\n$$r(\\mathcal{T})=\\sum_{(x;y)\\in\\mathcal{T}} |x\\rangle\\langle y|,\\qquad R(\\mathcal{T})=r(\\mathcal{T})^{\\otimes n}.$$\n\n$$\\kappa(\\Psi,\\mathcal{T})=\\operatorname{tr}\\!\\left[R(\\mathcal{T})(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\nDoes $\\kappa(\\Psi,\\mathcal{T})\\ge 0$ hold for every such $d$, $n$, $|\\Psi\\rangle$, and $\\mathcal{T}$?",
+          "title": "Pointwise nonnegativity of the qudit Clifford third-moment coefficient",
+          "value": "The coefficient weights the dual commutant frame in the expansion of the Clifford-orbit third moment in Eq. (134). Its sign is a hypothesis in the paper's derivation of the aggregate lower bounds in Eq. (147) and the conditional shadow-norm relation in Eq. (181)."
+        },
+        "zh": {
+          "statement": "设 $d$ 为奇素数，$n$ 为正整数，$|\\Psi\\rangle$ 为 $\\mathcal{H}_d^{\\otimes n}$ 中的归一化纯态，其中 $\\mathcal{H}_d=\\mathbb{C}^d$。对每个随机朗日子空间 $\\mathcal{T}\\in\\Sigma(d)$，定义\n\n$$r(\\mathcal{T})=\\sum_{(x;y)\\in\\mathcal{T}} |x\\rangle\\langle y|,\\qquad R(\\mathcal{T})=r(\\mathcal{T})^{\\otimes n}.$$\n\n$$\\kappa(\\Psi,\\mathcal{T})=\\operatorname{tr}\\!\\left[R(\\mathcal{T})(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\n对所有这样的 $d$、$n$、$|\\Psi\\rangle$ 和 $\\mathcal{T}$，是否恒有 $\\kappa(\\Psi,\\mathcal{T})\\ge 0$？",
+          "title": "量子多能级系统 Clifford 三阶矩系数的逐点非负性",
+          "value": "该系数是式 (134) 将 Clifford 轨道三阶矩按对易子空间的对偶标架展开时的权重。逐点非负性用于推导式 (147) 的求和下界，并且是式 (181) 给出的影子范数关系的前提。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Huangjun Zhu",
+          "Chengsi Mao",
+          "Changhao Yi"
+        ],
+        "locator": "arXiv:2410.13575v1, §VII.1, Conjecture 2, Eq. (147), p. 30, the pointwise lower bound.",
+        "path": "README.md",
+        "prior_credit": "Zhu, Mao, and Yi posed the pointwise lower bound in Conjecture 2. The TrureTuring team exhibited a normalized one-qudit state and a stochastic Lagrangian subspace at d = 11 with κ = −299/16000 in PR #14376. The pinned CliffordThirdMomentNegativity.result uses this negative value to refute the pointwise clause.",
+        "revision": "25b0dbce2f824695f532d3759d220ac6ea10928b",
+        "sha256": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128"
+      },
+      "state": "preparing",
+      "target_digest": "d19c94f8afccbc11c511705861195304cbbd9bc65bb128298df06a6c2d81ecf5"
+    }
+  }
 }
