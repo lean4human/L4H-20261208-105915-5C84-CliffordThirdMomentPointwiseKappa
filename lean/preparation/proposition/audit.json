@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three and one qudit are included. The qubit dimension is excluded by Eq. (147), and Appendix D uses n ≥ 1.",
+      "clause": "odd-prime-qudit-state",
+      "conclusion": "The quantifiers encompass the entire domain of states in the pointwise clause of Eq. (147).",
+      "definitions": "A basis of the n-qudit Hilbert space is indexed by Fin n → ZMod d. The amplitudes of a pure state give the function Psi.",
+      "dependencies": "Mathlib supplies ZMod, finite function indexing, and the complex norm.",
+      "hypotheses": "Nat.Prime and d ≠ 2 impose odd prime dimension. The sum of squared complex norms is the squared Hilbert-space norm.",
+      "nonvacuity": "A single computational-basis vector of amplitude one satisfies normalization in every allowed dimension and tensor power.",
+      "quantifiers": "For every odd prime local dimension and every positive number of qudits, take every normalized complex amplitude vector.",
+      "scope_and_credit": "The pure-state convention is in §II.A. Zhu, Mao and Yi state the odd-prime hypothesis in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All graph subspaces and all subspaces with nontrivial defects that satisfy the definition are included.",
+      "clause": "stochastic-lagrangian",
+      "conclusion": "The quantified subspaces are precisely Σ(d).",
+      "definitions": "Lean pairs of three coordinates model the six-dimensional space. The two sums are the two self-dot products over the prime field.",
+      "dependencies": "Mathlib supplies submodules, finite rank, and field operations on ZMod d at prime d.",
+      "hypotheses": "Total isotropy, dimension three, and inclusion of the all-ones pair are the three conditions of §III.C.1 at t = 3.",
+      "nonvacuity": "The diagonal subspace {(x,x)} is three-dimensional, isotropic, and contains the all-ones pair.",
+      "quantifiers": "Each submodule T satisfying the three conditions is included. The quadratic condition is imposed on each member.",
+      "scope_and_credit": "Section III.C.1 attributes the general stochastic Lagrangian definition to Gross, Nezami and Walter. Section IV sets t = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the product reduces to the single indicator. Any failed site membership makes the entry zero.",
+      "clause": "tensor-operator",
+      "conclusion": "The matrix is R(T) of Eq. (36) in the regrouped computational basis.",
+      "definitions": "At one site the row x and column y have entry one precisely when (x;y) lies in T. Regrouping the tensor factors gives the product of site entries.",
+      "dependencies": "Mathlib supplies matrices over ℂ and finite products. Classical membership decisions define the entries.",
+      "hypotheses": "Fin 3 indexes the three copies and Fin n indexes the qudits in a copy.",
+      "nonvacuity": "Every linear subspace contains the zero pair, so the row and column with all zero coordinates have entry one.",
+      "quantifiers": "The matrix entry is specified for every pair of basis labels X and Y, and the product takes every qudit j.",
+      "scope_and_credit": "Eq. (36) gives the bra-ket orientation and tensor power. Eq. (D33) states the equivalent coordinatewise membership condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complex amplitudes are included, and the conjugation applies to the column amplitude in each copy.",
+      "clause": "trace-coefficient",
+      "conclusion": "Tracing the product with R(T) reproduces the coefficient κ of Eq. (135).",
+      "definitions": "The density-matrix entry is a row amplitude times the conjugate of the column amplitude. The product over Fin 3 gives the third tensor power.",
+      "dependencies": "Mathlib provides complex conjugation, matrix multiplication, and matrix trace.",
+      "hypotheses": "The prime dimension supplies NeZero d so the computational-basis label type is finite.",
+      "nonvacuity": "With the diagonal subspace R(T) is the identity and the trace is one for normalized Psi.",
+      "quantifiers": "The definitions apply to every amplitude vector and subspace in the target.",
+      "scope_and_credit": "Zhu, Mao and Yi define κ in Eq. (135) and use it as a coefficient of the dual frame in Eq. (134).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at zero is allowed. The d = 3 case is settled in the paragraph after Eq. (147).",
+      "clause": "pointwise-lower-bound",
+      "conclusion": "The target is the conjectural lower inequality of the first clause of Eq. (147).",
+      "definitions": "The scoped Mathlib complex order expresses nonnegative real part and zero imaginary part.",
+      "dependencies": "The complex-order reading was checked by elaborating an equivalence using Complex.le_def.",
+      "hypotheses": "Eq. (142) of Lemma 20 establishes reality on precisely this domain. Appendix F.1 proves the result.",
+      "nonvacuity": "The diagonal graph yields κ = 1, and the independently checked dimension-eleven witness yields κ = −299/16000.",
+      "quantifiers": "For every allowed state, the inequality is separately required at every T in Σ(d).",
+      "scope_and_credit": "The authors establish κ ≤ 1 in Lemma 20. The pinned TrureTuring counterexample uses κ < 0 at d = 11 and n = 1. Eq. (147) lists three separate aggregate lower bounds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebb825eb5ccf9fb53f1134df040438b6bffec1d61258700cdca26da6845c3a02",
+  "repository": "lean4human/L4H-20261208-105915-5C84-CliffordThirdMomentPointwiseKappa",
+  "reviewer_operation": "site-review-CtS3vQ_6x_NRnAKejPydQvZz7pFtGIUfgilQV5sDT_c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and exact Lean file retain each hypothesis of the lower inequality in Eq. (147). The prime-field submodule conditions match §III.C.1 at t = 3, the normalized amplitude function matches §II.A, and the product of matrix entries gives Eq. (36) under the coordinate regrouping in Eq. (D33). The trace matches Eq. (135) and Lemma 20 identifies complex nonnegativity with the ordinary real lower bound on this domain. The remaining clauses of Eq. (147) concern sums, and Lemma 20 establishes the pointwise upper bound. The original authors, version and TrureTuring counterexample were checked separately.",
+  "source_digest": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128",
+  "target_id": "proposition"
+}
