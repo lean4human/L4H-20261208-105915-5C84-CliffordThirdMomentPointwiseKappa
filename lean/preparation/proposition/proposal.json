@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be an odd prime, $n$ a positive integer, and $|\\Psi\\rangle$ a normalized pure state in $\\mathcal{H}_d^{\\otimes n}$, where $\\mathcal{H}_d=\\mathbb{C}^d$.",
+      "id": "odd-prime-qudit-state",
+      "lean_fragment": "  ∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n →\n      ∀ (Psi : (Fin n → ZMod d) → ℂ), ∑ x, ‖Psi x‖ ^ 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Sigma(d)$ consists of all three-dimensional linear subspaces $\\mathcal{T}\\subseteq\\mathbb{F}_d^3\\oplus\\mathbb{F}_d^3$ such that $x\\cdot x-y\\cdot y=0$ for every $(x;y)\\in\\mathcal{T}$ and $(\\mathbf{1};\\mathbf{1})\\in\\mathcal{T}$",
+      "id": "stochastic-lagrangian",
+      "lean_fragment": "  (∀ p ∈ T, ∑ k, p.1 k * p.1 k - ∑ k, p.2 k * p.2 k = 0) ∧\n    Module.finrank (ZMod d) T = 3 ∧ (fun _ => 1, fun _ => 1) ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r(\\mathcal{T})=\\sum_{(x;y)\\in\\mathcal{T}} |x\\rangle\\langle y|,\\qquad R(\\mathcal{T})=r(\\mathcal{T})^{\\otimes n}",
+      "id": "tensor-operator",
+      "lean_fragment": "  exact fun X Y => ∏ j, if ((fun k => X k j), (fun k => Y k j)) ∈ T then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\kappa(\\Psi,\\mathcal{T})=\\operatorname{tr}\\!\\left[R(\\mathcal{T})(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right]",
+      "id": "trace-coefficient",
+      "lean_fragment": "  fun X Y => ∏ k, Psi (X k) * star (Psi (Y k))\n\nnoncomputable def cliffordKappa (d n : ℕ) [NeZero d] (Psi : (Fin n → ZMod d) → ℂ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : ℂ :=\n  (cliffordTensorOperator d n T * cliffordStateCube Psi).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\kappa(\\Psi,\\mathcal{T})\\ge 0$ hold for every such $d$, $n$, $|\\Psi\\rangle$, and $\\mathcal{T}$?",
+      "id": "pointwise-lower-bound",
+      "lean_fragment": "        ∀ T, cliffordStochasticLagrangian d T → 0 ≤ cliffordKappa d n Psi T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25b0dbce2f824695f532d3759d220ac6ea10928b",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the universal lower inequality for each stochastic Lagrangian subspace. The TrureTuring dimension-eleven one-qudit witness gives κ = −299/16000 and disproves the exact target.",
+      "credit": "Huangjun Zhu, Chengsi Mao and Changhao Yi posed the pointwise clause of Conjecture 2 in arXiv:2410.13575v1 (2024) and proved reality and the upper bound in Lemma 20. Their §III.C.1 credits Gross, Nezami and Walter for the subspace definition. TrureTuring PR #14376 supplies the formal counterexample.",
+      "motivation": "The sign of κ controls the derivation of the aggregate lower bounds in Eq. (147) and the conditional shadow-norm relation in Eq. (181). The coefficient itself appears in the dual-frame expansion in Eq. (134).",
+      "statement": "Let $d$ be an odd prime, $n$ a positive integer, and $|\\Psi\\rangle$ a normalized pure state in $\\mathcal{H}_d^{\\otimes n}$, where $\\mathcal{H}_d=\\mathbb{C}^d$. For each stochastic Lagrangian subspace $\\mathcal{T}\\in\\Sigma(d)$, define\n\n$$r(\\mathcal{T})=\\sum_{(x;y)\\in\\mathcal{T}} |x\\rangle\\langle y|,\\qquad R(\\mathcal{T})=r(\\mathcal{T})^{\\otimes n}.$$\n\n$$\\kappa(\\Psi,\\mathcal{T})=\\operatorname{tr}\\!\\left[R(\\mathcal{T})(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\nDoes $\\kappa(\\Psi,\\mathcal{T})\\ge 0$ hold for every such $d$, $n$, $|\\Psi\\rangle$, and $\\mathcal{T}$?",
+      "title": "Pointwise nonnegativity of the qudit Clifford third-moment coefficient"
+    },
+    "zh": {
+      "contribution": "目标保留所有允许的态和随机朗日子空间上的逐点下界。TrureTuring 的局部维数十一的单量子多能级系统反例给出 κ = −299/16000，完整否证该目标。",
+      "credit": "Huangjun Zhu、Chengsi Mao 和 Changhao Yi 在 arXiv:2410.13575v1（2024）猜想 2 提出逐点下界，并在引理 20 证明实值性和上界。第 III.C.1 节将子空间定义归于 Gross、Nezami 和 Walter。TrureTuring PR #14376 给出形式化反例。",
+      "motivation": "κ 是式 (134) 中对偶标架展开的系数。逐点非负性是原文推导式 (147) 的求和下界与式 (181) 的影子范数关系所用的条件。",
+      "statement": "设 $d$ 为奇素数，$n$ 为正整数，$|\\Psi\\rangle$ 为 $\\mathcal{H}_d^{\\otimes n}$ 中的归一化纯态，其中 $\\mathcal{H}_d=\\mathbb{C}^d$。对每个随机朗日子空间 $\\mathcal{T}\\in\\Sigma(d)$，定义\n\n$$r(\\mathcal{T})=\\sum_{(x;y)\\in\\mathcal{T}} |x\\rangle\\langle y|,\\qquad R(\\mathcal{T})=r(\\mathcal{T})^{\\otimes n}.$$\n\n$$\\kappa(\\Psi,\\mathcal{T})=\\operatorname{tr}\\!\\left[R(\\mathcal{T})(|\\Psi\\rangle\\langle\\Psi|)^{\\otimes 3}\\right].$$\n\n对所有这样的 $d$、$n$、$|\\Psi\\rangle$ 和 $\\mathcal{T}$，是否恒有 $\\kappa(\\Psi,\\mathcal{T})\\ge 0$？",
+      "title": "量子多能级系统 Clifford 三阶矩系数的逐点非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105915-5C84-CliffordThirdMomentPointwiseKappa",
+  "review_scope": {
+    "boundary_cases": "The dimension-three special case remains in scope. One qudit is included, including the dimension-eleven witness.",
+    "correspondence": {
+      "conclusion": "Every coefficient κ(Ψ,T) is nonnegative. The complex order agrees with the real comparison by Lemma 20.",
+      "correspondence": "The two frozen language versions and the exact Lean source match the five checked clauses. The pure-state matrix, tensor operator and trace retain the orientation in Eq. (36).",
+      "definitions": "Sections II.A and III.C.1, Eqs. (36), (135) and (D33) fix normalization, the stochastic Lagrangian subspace, tensor matrix entries and the trace.",
+      "hypotheses": "The target ranges over every odd prime d, positive n, unit vector in (ℂᵈ)⊗ⁿ, and stochastic Lagrangian subspace in Σ(d).",
+      "reviewer": "site-review-CtS3vQ_6x_NRnAKejPydQvZz7pFtGIUfgilQV5sDT_c",
+      "scope": "The lower bound is required per subspace. Lemma 20 independently supplies the upper bound. Eq. (138) defines the sums in the other clauses of Eq. (147).",
+      "source_statement": "Huangjun Zhu, Chengsi Mao and Changhao Yi, arXiv:2410.13575v1, §VII.1 Conjecture 2, Eq. (147), printed p. 30, lower bound in the first inequality."
+    },
+    "dependencies": "The frozen target and the adapter compiled in Lean 4.35.0 against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The independent kernel replay accepted the adapter.",
+    "domains": "Odd prime local dimensions, positive tensor powers, normalized complex amplitude functions, and all stochastic Lagrangian subspaces over ZMod d.",
+    "nonvacuity": "The diagonal graph of the identity and any normalized basis vector are admissible at every d and n.",
+    "preparer": "site-publication-25b0dbce2f824695f532d3759d220ac6ea10928b",
+    "reviewer": "site-review-CtS3vQ_6x_NRnAKejPydQvZz7pFtGIUfgilQV5sDT_c",
+    "source_sha256": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128",
+    "target_digest": "d19c94f8afccbc11c511705861195304cbbd9bc65bb128298df06a6c2d81ecf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huangjun Zhu",
+      "Chengsi Mao",
+      "Changhao Yi"
+    ],
+    "locator": "arXiv:2410.13575v1, §VII.1, Conjecture 2, Eq. (147), p. 30, the pointwise lower bound.",
+    "path": "README.md",
+    "prior_credit": "Zhu, Mao, and Yi posed the pointwise lower bound in Conjecture 2. The TrureTuring team exhibited a normalized one-qudit state and a stochastic Lagrangian subspace at d = 11 with κ = −299/16000 in PR #14376. The pinned CliffordThirdMomentNegativity.result uses this negative value to refute the pointwise clause.",
+    "revision": "25b0dbce2f824695f532d3759d220ac6ea10928b",
+    "sha256": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128"
+  },
+  "source_digest": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128",
+  "sources": {
+    "README.md": {
+      "sha256": "d8e49e3878e1157166d3f399bd215372acc42c646cfe57243351802cb5e2c128"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.Analysis.Complex.Norm\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\nimport Mathlib.Data.ZMod.Basic\n\nopen Matrix\nopen scoped ComplexOrder\n\ndef cliffordStochasticLagrangian (d : ℕ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : Prop :=\n  (∀ p ∈ T, ∑ k, p.1 k * p.1 k - ∑ k, p.2 k * p.2 k = 0) ∧\n    Module.finrank (ZMod d) T = 3 ∧ (fun _ => 1, fun _ => 1) ∈ T\n\nnoncomputable def cliffordTensorOperator (d n : ℕ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ := by\n  classical\n  exact fun X Y => ∏ j, if ((fun k => X k j), (fun k => Y k j)) ∈ T then 1 else 0\n\ndef cliffordStateCube {d n : ℕ} (Psi : (Fin n → ZMod d) → ℂ) :\n    Matrix (Fin 3 → Fin n → ZMod d) (Fin 3 → Fin n → ZMod d) ℂ :=\n  fun X Y => ∏ k, Psi (X k) * star (Psi (Y k))\n\nnoncomputable def cliffordKappa (d n : ℕ) [NeZero d] (Psi : (Fin n → ZMod d) → ℂ)\n    (T : Submodule (ZMod d) ((Fin 3 → ZMod d) × (Fin 3 → ZMod d))) : ℂ :=\n  (cliffordTensorOperator d n T * cliffordStateCube Psi).trace\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [Fact d.Prime], d ≠ 2 →\n    ∀ (n : ℕ), 0 < n →\n      ∀ (Psi : (Fin n → ZMod d) → ℂ), ∑ x, ‖Psi x‖ ^ 2 = 1 →\n        ∀ T, cliffordStochasticLagrangian d T → 0 ≤ cliffordKappa d n Psi T\n",
+    "state": "preparing",
+    "target_digest": "d19c94f8afccbc11c511705861195304cbbd9bc65bb128298df06a6c2d81ecf5"
+  },
+  "target_id": "proposition"
+}
